@@ -234,7 +234,7 @@ class Serializer
             !preg_match('/^(
                 (?:\*|[a-z])                # an alphabetic character or "*"
                 [a-z0-9:\/' . $tchar . ']*  # zero to many token characters
-            )$/ix', (string) $value)
+            )$/ixD', (string) $value)
         ) {
             throw new SerializeException('Invalid characters in token');
         }
@@ -274,7 +274,7 @@ class Serializer
 
     private static function serializeKey(string $value): string
     {
-        if (!preg_match('/^[a-z*][a-z0-9.*_-]*$/', $value)) {
+        if (!preg_match('/^[a-z*][a-z0-9.*_-]*$/D', $value)) {
             throw new SerializeException("Invalid characters in key");
         }
 
