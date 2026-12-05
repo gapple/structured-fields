@@ -18,7 +18,11 @@
     },
     "autoload": {
         "psr-4": {
-            "gapple\\StructuredFields\\": "src/",
+            "gapple\\StructuredFields\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
             "gapple\\Tests\\StructuredFields\\": "tests/"
         }
     },
