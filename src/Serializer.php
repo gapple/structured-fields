@@ -186,7 +186,7 @@ class Serializer
 
     private static function serializeDecimal(float $value): string
     {
-        $value = round($value, 3, PHP_ROUND_HALF_EVEN);
+        $value = round($value, 3, PHP_ROUND_HALF_EVEN) + 0; // Add zero to fix `-0.0`
 
         if (abs(floor($value)) > 999_999_999_999) {
             throw new SerializeException("Integer portion of decimals is limited to 12 digits after rounding to three decimal places");
